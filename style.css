@@ -82,7 +82,7 @@ h3{font-size:1.05rem;font-weight:600;margin:28px 0 6px}
 .drink-category:first-child{border-top:1px solid rgba(23,23,23,.22)}
 .drink-category summary{display:flex;align-items:center;gap:12px;position:relative;padding:14px 48px 14px 0;cursor:pointer;list-style:none}
 .drink-category summary::-webkit-details-marker{display:none}
-.drink-category summary::before{content:counter(drink-category,decimal-leading-zero);display:grid;place-items:center;flex:0 0 36px;height:36px;border:1px solid var(--legno);border-radius:50%;color:var(--marrone);font-size:.72rem;font-weight:600;letter-spacing:.04em}
+.drink-category summary::before{content:counter(drink-category,decimal-leading-zero);display:block;flex:0 0 2ch;height:auto;border:0;border-radius:0;color:var(--marrone);font-size:.72rem;font-weight:600;letter-spacing:.04em}
 .drink-category summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.8rem;line-height:1;color:var(--legno)}
 .drink-category[open] summary::after{content:"−"}
 .drink-category-copy{display:grid;gap:2px;min-width:0}
@@ -176,7 +176,7 @@ h3{font-size:1.05rem;font-weight:600;margin:28px 0 6px}
   body[data-cat="drinks"] .menu-tabs{margin-top:20px}
   body[data-cat="drinks"] .menu-tabs a{padding:10px 6px;font-size:.8rem}
   .drink-category summary{gap:9px;padding:9px 32px 9px 0;min-height:48px}
-  .drink-category summary::before{flex-basis:28px;height:28px;font-size:.64rem}
+  .drink-category summary::before{flex-basis:2ch;height:auto;font-size:.64rem}
   .drink-category summary::after{right:0;font-size:1.35rem}
   .drink-category-title{font-size:clamp(.86rem,4vw,1rem);line-height:1.2}
   .drink-category-desc{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}

@@ -91,29 +91,29 @@ const MENU = {
   drinks: {
     intro: "Cocktail di stagione, creazioni di Flavio Angiolillo, best seller, proposte analcoliche e selezioni di gin e whisky.",
     categorie: [
-      { titolo: "Signature d'inverno", desc: "Nuovi cocktail della stagione", items: [
+      { titolo: "Signature d'inverno", desc: "I nuovi protagonisti della stagione", items: [
         { nome: "Pane & Marmellata", ingredienti: "Havana Club Rum Mix, infuso al pane tostato, purea di albicocca, limone, soda.", desc: "Tostato · Fruttato · Fresco", prezzo: "€ 8,00", img: "assets/images/drinks/pane-marmellata.png" },
         { nome: "Burro & Salvia", ingredienti: "Gin Beefeater, liquore alla salvia (Liquori di Vita), sciroppo al burro Nexus, limone.", desc: "Burroso · Erbaceo · Morbido", prezzo: "€ 8,00", img: "assets/images/drinks/burro-salvia.png" },
         { nome: "L'Ora del Tè", ingredienti: "Arigatò (liquore ai tre tè orientali), sciroppo di zucchero, menta, lime.", desc: "Aromatico · Fresco · Agrumato", prezzo: "€ 8,00", img: "assets/images/drinks/ora-del-te.png" },
         { nome: "Cheesecake alla Ciliegia", ingredienti: "Vodka Absolut infusa al biscotto, sciroppo di zucchero, limone, spuma di yogurt alla ciliegia.", desc: "Tostato · Fruttato · Fresco", prezzo: "€ 8,00", img: "assets/images/drinks/cheesecake-ciliegia.png" }
       ]},
-      { titolo: "Cocktail by Flavio Angiolillo", desc: "Creazioni originali firmate da Flavio Angiolillo", items: [
+      { titolo: "Cocktail by Flavio Angiolillo", desc: "La firma di Flavio Angiolillo", items: [
         { nome: "Origamone", ingredienti: "Bitter Fusetti Nigai Kanpai, Galvanina ai fiori di ciliegio.", desc: "Floreale · Frizzante · Amaricante", prezzo: "€ 8,00", img: "assets/images/drinks/origamone.png" },
         { nome: "Spina Tonic", ingredienti: "SantaSpina Fumigata (distillato affumicato di fico d'India), Galvanina Foglia di Fico.", desc: "Affumicato · Vegetale · Fresco", prezzo: "€ 8,00", img: "assets/images/drinks/spina-tonic.png" },
         { nome: "Negroni del Marinaio", ingredienti: "Bitter Fusetti, Vermouth Volume Primo, Mezcal Vida, Kahlúa.", desc: "Amaro · Affumicato · Tostato", prezzo: "€ 8,00", img: "assets/images/drinks/negroni-marinaio.png" }
       ]},
-      { titolo: "I nostri Best Seller", desc: "I cocktail più amati del TABOO", items: [
+      { titolo: "I nostri Best Seller", desc: "I grandi classici di TABOO", items: [
         { nome: "Irish Fuze Tea", ingredienti: "Whiskey Jameson infuso alla pesca, liquore alla rosa, limone.", desc: "Floreale · Fruttato · Avvolgente", prezzo: "€ 8,00", img: "assets/images/drinks/irish-fuze-tea.png" },
         { nome: "Raspberry Fumé", ingredienti: "Rum Havana Club 3 Años, Furente (liquore affumicato), purea di lamponi, lime, sciroppo di zucchero.", desc: "Fruttato · Affumicato · Fresco", prezzo: "€ 8,00", img: "assets/images/drinks/raspberry-fume.png" }
       ]},
-      { titolo: "Analcolici", desc: "Freschezza e gusto, senza alcol", items: [
+      { titolo: "Analcolici", desc: "Tutto il gusto, senza compromessi", items: [
         { nome: "Gin Tonic 0.0", ingredienti: "", desc: "Botanico · Fresco", prezzo: "€ 7,00", img: "assets/images/drinks/analcolici.png" },
         { nome: "Americano 0.0", ingredienti: "", desc: "Amaricante · Agrumato", prezzo: "€ 6,00", img: "assets/images/drinks/analcolici.png" },
         { nome: "Mojito 0.0", ingredienti: "", desc: "Mentolato · Dissetante", prezzo: "€ 7,00", img: "assets/images/drinks/analcolici.png" },
         { nome: "Princess Peach 0.0", ingredienti: "Purea di pesca, ginger beer, lime, vaniglia.", desc: "Fruttato · Speziato · Fresco", prezzo: "€ 6,00", img: "assets/images/drinks/analcolici.png" },
         { nome: "Fragolino", ingredienti: "Purea di fragola, pompelmo rosa, lime, soda.", desc: "Fruttato · Agrumato · Dissetante", prezzo: "€ 6,00", img: "assets/images/drinks/analcolici.png" }
       ]},
-      { titolo: "Bibite", desc: "Bibite fresche, acque e caffè", compatta: true, items: [
+      { titolo: "Bibite", desc: "Una pausa, un sorso, un piacere", compatta: true, items: [
         { nome: "Acqua frizzante 0,25", prezzo: "€ 1,50" },
         { nome: "Acqua naturale 0,25", prezzo: "€ 1,50" },
         { nome: "Caffè", prezzo: "€ 1,50" },
@@ -129,7 +129,7 @@ const MENU = {
         { nome: "Tonica pompelmo", prezzo: "€ 4,00" },
         { nome: "Succo", prezzo: "€ 3,00" }
       ]},
-      { titolo: "Aperitivi", desc: "Spritz e grandi classici dell’aperitivo", compatta: true, items: [
+      { titolo: "Aperitivi", desc: "Il piacere di iniziare bene", compatta: true, items: [
         { nome: "Americano", prezzo: "€ 6,00" },
         { nome: "Spritz Hugo", prezzo: "€ 4,00" },
         { nome: "Spritz bianco", prezzo: "€ 2,50" },
@@ -144,7 +144,7 @@ const MENU = {
         { nome: "Midori Lemon", prezzo: "€ 4,00" },
         { nome: "Fusettone", prezzo: "€ 7,00" }
       ]},
-      { titolo: "Cocktail", desc: "Classici, mule e cocktail da condividere", compatta: true, items: [
+      { titolo: "Cocktail", desc: "Classici intramontabili e nuove ispirazioni", compatta: true, items: [
         { nome: "Gin Tonic", prezzo: "€ 7,00" },
         { nome: "Gin Lemon", prezzo: "€ 7,00" },
         { nome: "Gin Fizz", prezzo: "€ 7,00" },
@@ -174,7 +174,7 @@ const MENU = {
         { nome: "Whisky Sour", prezzo: "€ 7,00" },
         { nome: "Espresso Martini", prezzo: "€ 7,00" }
       ]},
-      { titolo: "Selezione Gin", desc: "Dall’Italia e dal mondo, una selezione di gin da scoprire", items: [
+      { titolo: "Selezione Gin", desc: "Territori diversi, un'unica passione", items: [
         { nome: "Prince Explorer Monaco Gin", ingredienti: "Italia (marchio del Principato di Monaco) · 42% vol.", desc: "Agrumato e speziato, con mandarino, ginepro, pepe rosa e pepe di Sichuan; finale caldo e persistente.", prezzo: "€ 16,00", img: "assets/images/drinks/gin-prince-explorer.png" },
         { nome: "Boatyard Double Gin", ingredienti: "Irlanda del Nord, Regno Unito · 46% vol.", desc: "Ginepro intenso, note erbacee e agrumate; il doppio contatto con le bacche dona carattere e profondità.", prezzo: "€ 12,00", img: "assets/images/drinks/gin-boatyard.png" },
         { nome: "Opificio Pink Gin", ingredienti: "Italia · 40% vol.", desc: "Fresco e agrumato, con ginepro, pompelmo rosa e limoni di Sicilia.", prezzo: "€ 8,00", img: "assets/images/drinks/gin-opificio-pink.png" },
@@ -185,7 +185,7 @@ const MENU = {
         { nome: "Cygnet Welsh Dry Gin", ingredienti: "Galles, Regno Unito · 40% vol.", desc: "Ginepro vivace, lime e pompelmo rosa, con delicate note floreali e un finale morbido.", prezzo: "€ 10,00", img: "assets/images/drinks/gin-cygnet-welsh-dry.png" },
         { nome: "Hills & Harbour Distilled Gin Cocktail", ingredienti: "Scozia, Regno Unito · 40% vol.", desc: "Arancia bruciata e ananas affumicato, con note agrumate, tropicali e un finale delicatamente fumé.", prezzo: "€ 14,00", img: "assets/images/drinks/gin-hills-harbour.png" }
       ]},
-      { titolo: "Selezione Whisky", desc: "Una selezione per scoprire stili e territori diversi", items: [
+      { titolo: "Selezione Whisky", desc: "Ogni etichetta, una storia", items: [
         { nome: "Hibiki - Japanese Harmony", ingredienti: "Giappone · 43% vol.", desc: "Blended whisky giapponese raffinato ed equilibrato, con note floreali, agrumate e un tocco di miele. Elegante e armonico.", prezzo: "€ 12,00", img: "assets/images/drinks/whisky-hibiki-harmony.png" },
         { nome: "Jameson - Black Barrel", ingredienti: "Irlanda · 40% vol.", desc: "Irish whiskey tripla distillazione, affinato in botti di bourbon selezionate e successivamente in botti tostate. Ricco, con note di vaniglia, caramello e spezie.", prezzo: "€ 5,00", img: "assets/images/drinks/whisky-jameson-black-barrel.png" },
         { nome: "Jameson Original", ingredienti: "Irlanda · 40% vol.", desc: "Iconico Irish whiskey morbido e versatile, con note di cereali, vaniglia e un delicato tocco speziato.", prezzo: "€ 4,00", img: "assets/images/drinks/whisky-jameson-original.png" },
