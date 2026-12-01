@@ -4,7 +4,7 @@
    DATI DEL MENU - MODIFICA SOLO QUI
    - Per aggiungere un prodotto: copia una riga { ... } e cambia i valori.
    - "img": percorso foto (es. "assets/images/margherita.jpg"); "" = nessuna foto.
-   - Birre aggiornate dalle carte del locale; food e drinks sono ancora segnaposto.
+   - Le schede e le categorie del menu sono definite qui per le relative pagine.
 ------------------------------------------------------------------- */
 const MENU = {
   birre: {
@@ -29,8 +29,7 @@ const MENU = {
       { titolo: "Maltate e scure", desc: "", items: [
         { nome: "Bibock", tipo: "Bock / Amber Lager", origine: "Birrificio Italiano | Lombardia, Italia", gradi: "6,2% vol.", formato: "", desc: "Ambrata, ricca ed equilibrata, con nocciola, caramello e miele di castagno, sostenuti da un amaro vivace.", prezzo: "€ 6,50", img: "assets/images/beers/bibock.png" },
         { nome: "Triple Pepper", tipo: "Tripel al pepe delle Andalimane", origine: "Birrificio Rurale | Lombardia, Italia", gradi: "8,8% vol.", formato: "", desc: "Tripel secca e intensa, con note fruttate e speziate, arricchite dal carattere agrumato del pepe delle Andalimane.", prezzo: "€ 7,00", img: "assets/images/beers/triple-pepper.png" },
-        { nome: "Blackout", tipo: "Dry Stout", origine: "Birrificio Rurale | Lombardia, Italia", gradi: "4,2% vol.", formato: "", desc: "Stout di ispirazione irlandese, con malti tostati, caffè, cioccolato e un finale di liquirizia.", prezzo: "€ 6,00", img: "assets/images/beers/blackout.png" },
-        { nome: "Market Porter", tipo: "English Porter", origine: "Thornbridge | Inghilterra, Regno Unito", gradi: "4,5% vol.", formato: "33 cl", desc: "Porter morbida e cremosa, con caffè tostato, caramello, frutta secca e cioccolato.", prezzo: "€ 6,50", img: "assets/images/beers/market-porter.png" }
+        { nome: "Blackout", tipo: "Dry Stout", origine: "Birrificio Rurale | Lombardia, Italia", gradi: "4,2% vol.", formato: "", desc: "Stout di ispirazione irlandese, con malti tostati, caffè, cioccolato e un finale di liquirizia.", prezzo: "€ 6,00", img: "assets/images/beers/blackout.png" }
       ]},
       { titolo: "Sidri", desc: "", items: [
         { nome: "British Vintage", tipo: "Sidro di mele frizzante", origine: "Henry Westons | Herefordshire, Inghilterra", gradi: "7,3% vol.", formato: "", desc: "Sidro di mele frizzante, ricco e rotondo, con gusto fresco e finale croccante.", prezzo: "€ 7,00", img: "assets/images/beers/british-vintage.png" },
@@ -45,6 +44,18 @@ const MENU = {
   food: {
     intro: "La cucina TABOO: bruschette, fritti, panini e piatti da condividere, preparati con ingredienti ricchi di gusto.",
     categorie: [
+      { titolo: "Fritti", desc: "", items: [
+        { nome: "Patate con buccia", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
+        { nome: "Polpette di Fabio", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
+        { nome: "Anelli di cipolla", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
+        { nome: "Panzerotti", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
+        { nome: "Alette di pollo", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
+        { nome: "Jalapeños", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
+        { nome: "Mozzarelline", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
+        { nome: "Pulled bites", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
+        { nome: "Nuggets di pollo", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
+        { nome: "Fritto misto", ingredienti: "", desc: "", prezzo: "€ 9,00", img: "" }
+      ]},
       { titolo: "Bruschette", desc: "", items: [
         { nome: "Regina", ingredienti: "", desc: "Pomodoro, mozzarella e origano.", prezzo: "€ 6,00", img: "" },
         { nome: "Prosciutto e funghi", ingredienti: "", desc: "Pomodoro, mozzarella, prosciutto cotto e funghi.", prezzo: "€ 8,50", img: "" },
@@ -57,21 +68,9 @@ const MENU = {
         { nome: "Carbonara", ingredienti: "", desc: "Mozzarella, guanciale e salsa carbonara con uovo e pecorino.", prezzo: "€ 10,00", img: "" },
         { nome: "Friariella", ingredienti: "", desc: "Pomodoro, mozzarella, salsiccia, scamorza affumicata e friarielli.", prezzo: "€ 9,50", img: "" },
         { nome: "Pesciolotta", ingredienti: "", desc: "Pomodoro, mozzarella, salmone, brie e zucchine.", prezzo: "€ 10,00", img: "" },
-        { nome: "Boscotta", ingredienti: "", desc: "Pomodoro, mozzarella, funghi, soppressa e Vezzena.", prezzo: "€ 9,50", img: "" },
+        { nome: "Boscotta", ingredienti: "", desc: "Pomodoro, mozzarella, funghi, sopressa e Vezzena.", prezzo: "€ 9,50", img: "" },
         { nome: "Taboo 2.0", ingredienti: "", desc: "Pomodoro, mozzarella, radicchio, pancetta arrotolata e gorgonzola.", prezzo: "€ 9,50", img: "" },
         { nome: "Zuccotta", ingredienti: "", desc: "Pomodoro, mozzarella, zucca, prosciutto cotto e stracchino.", prezzo: "€ 9,00", img: "" }
-      ]},
-      { titolo: "Fritti", desc: "", items: [
-        { nome: "Patate con buccia", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
-        { nome: "Polpette di Fabio", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
-        { nome: "Anelli di cipolla", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
-        { nome: "Panzerotti", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
-        { nome: "Alette di pollo", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
-        { nome: "Jalapeños", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
-        { nome: "Mozzarelline", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
-        { nome: "Pulled bites", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
-        { nome: "Nuggets di pollo", ingredienti: "", desc: "", prezzo: "€ 4,50", img: "" },
-        { nome: "Fritto misto", ingredienti: "", desc: "", prezzo: "€ 9,00", img: "" }
       ]},
       { titolo: "Panini", desc: "", items: [
         { nome: "Pulled Pork", ingredienti: "", desc: "Pulled pork, cappuccio rosso e salsa tartara.", prezzo: "€ 11,00", img: "" },
@@ -98,12 +97,12 @@ const MENU = {
         { nome: "L'Ora del Tè", ingredienti: "Arigatò (liquore ai tre tè orientali), sciroppo di zucchero, menta, lime.", desc: "Aromatico · Fresco · Agrumato", prezzo: "€ 8,00", img: "assets/images/drinks/ora-del-te.png" },
         { nome: "Cheesecake alla Ciliegia", ingredienti: "Vodka Absolut infusa al biscotto, sciroppo di zucchero, limone, spuma di yogurt alla ciliegia.", desc: "Tostato · Fruttato · Fresco", prezzo: "€ 8,00", img: "assets/images/drinks/cheesecake-ciliegia.png" }
       ]},
-      { titolo: "Cocktail by Flavio Angiolillo", desc: "", items: [
+      { titolo: "Cocktail by Flavio Angiolillo", desc: "Creazioni originali firmate da Flavio Angiolillo", items: [
         { nome: "Origamone", ingredienti: "Bitter Fusetti Nigai Kanpai, Galvanina ai fiori di ciliegio.", desc: "Floreale · Frizzante · Amaricante", prezzo: "€ 8,00", img: "assets/images/drinks/origamone.png" },
         { nome: "Spina Tonic", ingredienti: "SantaSpina Fumigata (distillato affumicato di fico d'India), Galvanina Foglia di Fico.", desc: "Affumicato · Vegetale · Fresco", prezzo: "€ 8,00", img: "assets/images/drinks/spina-tonic.png" },
         { nome: "Negroni del Marinaio", ingredienti: "Bitter Fusetti, Vermouth Volume Primo, Mezcal Vida, Kahlúa.", desc: "Amaro · Affumicato · Tostato", prezzo: "€ 8,00", img: "assets/images/drinks/negroni-marinaio.png" }
       ]},
-      { titolo: "I nostri Best Seller", desc: "", items: [
+      { titolo: "I nostri Best Seller", desc: "I cocktail più amati del TABOO", items: [
         { nome: "Irish Fuze Tea", ingredienti: "Whiskey Jameson infuso alla pesca, liquore alla rosa, limone.", desc: "Floreale · Fruttato · Avvolgente", prezzo: "€ 8,00", img: "assets/images/drinks/irish-fuze-tea.png" },
         { nome: "Raspberry Fumé", ingredienti: "Rum Havana Club 3 Años, Furente (liquore affumicato), purea di lamponi, lime, sciroppo di zucchero.", desc: "Fruttato · Affumicato · Fresco", prezzo: "€ 8,00", img: "assets/images/drinks/raspberry-fume.png" }
       ]},
@@ -114,7 +113,7 @@ const MENU = {
         { nome: "Princess Peach 0.0", ingredienti: "Purea di pesca, ginger beer, lime, vaniglia.", desc: "Fruttato · Speziato · Fresco", prezzo: "€ 6,00", img: "assets/images/drinks/analcolici.png" },
         { nome: "Fragolino", ingredienti: "Purea di fragola, pompelmo rosa, lime, soda.", desc: "Fruttato · Agrumato · Dissetante", prezzo: "€ 6,00", img: "assets/images/drinks/analcolici.png" }
       ]},
-      { titolo: "Bibite", desc: "", compatta: true, items: [
+      { titolo: "Bibite", desc: "Bibite fresche, acque e caffè", compatta: true, items: [
         { nome: "Acqua frizzante 0,25", prezzo: "€ 1,50" },
         { nome: "Acqua naturale 0,25", prezzo: "€ 1,50" },
         { nome: "Caffè", prezzo: "€ 1,50" },
@@ -127,11 +126,10 @@ const MENU = {
         { nome: "Tè pesca", prezzo: "€ 3,50" },
         { nome: "Tonica", prezzo: "€ 3,50" },
         { nome: "Ginger Beer", prezzo: "€ 3,50" },
-        { nome: "Fanta", prezzo: "€ 3,50" },
         { nome: "Tonica pompelmo", prezzo: "€ 4,00" },
         { nome: "Succo", prezzo: "€ 3,00" }
       ]},
-      { titolo: "Aperitivi", desc: "", compatta: true, items: [
+      { titolo: "Aperitivi", desc: "Spritz e grandi classici dell’aperitivo", compatta: true, items: [
         { nome: "Americano", prezzo: "€ 6,00" },
         { nome: "Spritz Hugo", prezzo: "€ 4,00" },
         { nome: "Spritz bianco", prezzo: "€ 2,50" },
@@ -146,7 +144,7 @@ const MENU = {
         { nome: "Midori Lemon", prezzo: "€ 4,00" },
         { nome: "Fusettone", prezzo: "€ 7,00" }
       ]},
-      { titolo: "Cocktail", desc: "", compatta: true, items: [
+      { titolo: "Cocktail", desc: "Classici, mule e cocktail da condividere", compatta: true, items: [
         { nome: "Gin Tonic", prezzo: "€ 7,00" },
         { nome: "Gin Lemon", prezzo: "€ 7,00" },
         { nome: "Gin Fizz", prezzo: "€ 7,00" },
@@ -176,7 +174,7 @@ const MENU = {
         { nome: "Whisky Sour", prezzo: "€ 7,00" },
         { nome: "Espresso Martini", prezzo: "€ 7,00" }
       ]},
-      { titolo: "Selezione Gin", desc: "", items: [
+      { titolo: "Selezione Gin", desc: "Dall’Italia e dal mondo, una selezione di gin da scoprire", items: [
         { nome: "Prince Explorer Monaco Gin", ingredienti: "Italia (marchio del Principato di Monaco) · 42% vol.", desc: "Agrumato e speziato, con mandarino, ginepro, pepe rosa e pepe di Sichuan; finale caldo e persistente.", prezzo: "€ 16,00", img: "assets/images/drinks/gin-prince-explorer.png" },
         { nome: "Boatyard Double Gin", ingredienti: "Irlanda del Nord, Regno Unito · 46% vol.", desc: "Ginepro intenso, note erbacee e agrumate; il doppio contatto con le bacche dona carattere e profondità.", prezzo: "€ 12,00", img: "assets/images/drinks/gin-boatyard.png" },
         { nome: "Opificio Pink Gin", ingredienti: "Italia · 40% vol.", desc: "Fresco e agrumato, con ginepro, pompelmo rosa e limoni di Sicilia.", prezzo: "€ 8,00", img: "assets/images/drinks/gin-opificio-pink.png" },
@@ -187,7 +185,7 @@ const MENU = {
         { nome: "Cygnet Welsh Dry Gin", ingredienti: "Galles, Regno Unito · 40% vol.", desc: "Ginepro vivace, lime e pompelmo rosa, con delicate note floreali e un finale morbido.", prezzo: "€ 10,00", img: "assets/images/drinks/gin-cygnet-welsh-dry.png" },
         { nome: "Hills & Harbour Distilled Gin Cocktail", ingredienti: "Scozia, Regno Unito · 40% vol.", desc: "Arancia bruciata e ananas affumicato, con note agrumate, tropicali e un finale delicatamente fumé.", prezzo: "€ 14,00", img: "assets/images/drinks/gin-hills-harbour.png" }
       ]},
-      { titolo: "Selezione Whisky", desc: "", items: [
+      { titolo: "Selezione Whisky", desc: "Una selezione per scoprire stili e territori diversi", items: [
         { nome: "Hibiki - Japanese Harmony", ingredienti: "Giappone · 43% vol.", desc: "Blended whisky giapponese raffinato ed equilibrato, con note floreali, agrumate e un tocco di miele. Elegante e armonico.", prezzo: "€ 12,00", img: "assets/images/drinks/whisky-hibiki-harmony.png" },
         { nome: "Jameson - Black Barrel", ingredienti: "Irlanda · 40% vol.", desc: "Irish whiskey tripla distillazione, affinato in botti di bourbon selezionate e successivamente in botti tostate. Ricco, con note di vaniglia, caramello e spezie.", prezzo: "€ 5,00", img: "assets/images/drinks/whisky-jameson-black-barrel.png" },
         { nome: "Jameson Original", ingredienti: "Irlanda · 40% vol.", desc: "Iconico Irish whiskey morbido e versatile, con note di cereali, vaniglia e un delicato tocco speziato.", prezzo: "€ 4,00", img: "assets/images/drinks/whisky-jameson-original.png" },
@@ -225,13 +223,22 @@ function itemHTML(p, meta) {
 const cat = document.body.dataset.cat;
 if (cat && MENU[cat]) {
   document.getElementById("intro").textContent = MENU[cat].intro;
-  document.getElementById("list").innerHTML = MENU[cat].categorie.map(c =>
-    (c.titolo ? `<h2 class="cat-title">${esc(c.titolo)}</h2>` : "") +
-    (c.desc ? `<p class="cat-desc">${esc(c.desc)}</p>` : "") +
-    (c.compatta
+  document.getElementById("list").innerHTML = MENU[cat].categorie.map(c => {
+    const description = c.desc ? `<p class="cat-desc">${esc(c.desc)}</p>` : "";
+    const items = c.compatta
       ? `<div class="list compact-list">${c.items.map(p => `<div class="compact-item"><span>${esc(p.nome)}</span><strong>${esc(p.prezzo)}</strong></div>`).join("")}</div>`
-      : `<div class="list">${c.items.map(p => itemHTML(p, META[cat](p))).join("")}</div>`)
-  ).join("");
+      : `<div class="list">${c.items.map(p => itemHTML(p, META[cat](p))).join("")}</div>`;
+
+    if (cat === "drinks") {
+      const summaryDescription = c.desc ? `<span class="drink-category-desc">${esc(c.desc)}</span>` : "";
+      return `<details class="drink-category">
+        <summary><span class="drink-category-copy"><span class="drink-category-title" role="heading" aria-level="2">${esc(c.titolo)}</span>${summaryDescription}</span></summary>
+        <div class="drink-category-body">${items}</div>
+      </details>`;
+    }
+
+    return (c.titolo ? `<h2 class="cat-title">${esc(c.titolo)}</h2>` : "") + description + items;
+  }).join("");
 }
 
 /* ------------------------------------------------------------------
@@ -244,4 +251,5 @@ toggle.addEventListener("click", () => {
   toggle.setAttribute("aria-expanded", open);
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
