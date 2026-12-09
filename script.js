@@ -253,3 +253,168 @@ toggle.addEventListener("click", () => {
 
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
+
+/* Stato di apertura in tempo reale, calcolato sull'ora locale di Valdagno */
+(function () {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  // Ordine: domenica, lunedì, ... sabato. 24 e 25.5 indicano chiusura dopo mezzanotte.
+  const HOURS = [
+    [18, 24], null, [18, 24], [18, 24], [18, 24], [18, 25.5], [18, 25.5]
+  ];
+  const DAYS = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+  const TZ = "Europe/Rome";
+  const fmt = hour => {
+    const minutes = Math.round((hour % 24) * 60);
+    return String(Math.floor(minutes / 60)).padStart(2, "0") + "." + String(minutes % 60).padStart(2, "0");
+  };
+  const nowIT = () => {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+      timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date()).map(part => [part.type, part.value]));
+    return {
+      day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday),
+      min: Number(parts.hour) * 60 + Number(parts.minute)
+    };
+  };
+  const getStatus = () => {
+    const { day, min } = nowIT();
+    const today = HOURS[day];
+    const yesterday = HOURS[(day + 6) % 7];
+
+    if (today && min >= today[0] * 60 && min < Math.min(today[1], 24) * 60) {
+      return { open: true, text: "Aperto", sub: "fino alle " + fmt(today[1]) };
+    }
+    if (yesterday && yesterday[1] > 24 && min < (yesterday[1] - 24) * 60) {
+      return { open: true, text: "Aperto", sub: "fino alle " + fmt(yesterday[1]) };
+    }
+    for (let offset = 0; offset < 8; offset++) {
+      const hours = HOURS[(day + offset) % 7];
+      if (!hours || (offset === 0 && min >= hours[0] * 60)) continue;
+      const when = offset === 0 ? "oggi" : offset === 1 ? "domani" : DAYS[(day + offset) % 7].toLowerCase();
+      return { open: false, text: "Chiuso", sub: "apre " + when + " alle " + fmt(hours[0]) };
+    }
+    return { open: false, text: "Chiuso", sub: "" };
+  };
+
+  const badge = document.createElement("div");
+  badge.className = "open-status";
+  badge.setAttribute("role", "status");
+  badge.setAttribute("aria-live", "polite");
+  header.insertBefore(badge, header.querySelector(".nav-toggle"));
+
+  const highlightToday = day => {
+    document.querySelectorAll(".hours dt").forEach(dt => {
+      const isToday = dt.textContent.trim() === DAYS[day];
+      dt.classList.toggle("today", isToday);
+      if (dt.nextElementSibling) dt.nextElementSibling.classList.toggle("today", isToday);
+    });
+  };
+  const update = () => {
+    const current = getStatus();
+    const markup = `<span class="dot" aria-hidden="true"></span><strong>${current.text}</strong>` +
+      (current.sub ? `<span class="sub-text">${current.sub}</span>` : "");
+    badge.className = "open-status " + (current.open ? "is-open" : "is-closed");
+    if (badge.innerHTML !== markup) badge.innerHTML = markup;
+    badge.setAttribute("aria-label", current.text + (current.sub ? ", " + current.sub : ""));
+    highlightToday(nowIT().day);
+  };
+  update();
+  window.setInterval(update, 60000);
+})();
+
+/* Movimenti testo, comparsa allo scorrimento e parallax della home */
+(function () {
+  const page = document.body.dataset.page;
+  const isMenuPage = page === "menu";
+  const isContactsPage = page === "contatti";
+  const isHomePage = page === "home";
+  if (!isMenuPage && !isContactsPage && !isHomePage) return;
+
+  const wrapText = (element, mode) => {
+    if (!element || element.dataset.fxReady) return;
+    const label = element.textContent.trim();
+    if (!label) return;
+    const sr = document.createElement("span");
+    sr.className = "sr";
+    sr.textContent = label;
+    const animated = document.createDocumentFragment();
+    const parts = mode === "letters" ? Array.from(label) : label.split(/\s+/);
+    parts.forEach((part, index) => {
+      if (mode === "words" && index) animated.append(document.createTextNode(" "));
+      const span = document.createElement("span");
+      span.className = "u" + (mode === "words" ? " wd" : "");
+      span.setAttribute("aria-hidden", "true");
+      span.style.setProperty("--i", index);
+      span.textContent = mode === "letters" && part === " " ? "\u00a0" : part;
+      animated.append(span);
+    });
+    element.textContent = "";
+    element.append(sr, animated);
+    element.setAttribute("aria-label", label);
+    element.dataset.fxReady = "true";
+    element.classList.add("fx", mode === "letters" ? "fx-letters" : "fx-words");
+  };
+
+  if (isMenuPage) {
+    document.querySelectorAll(
+      '.mtext h2, .cat-title, .drink-category-title'
+    ).forEach(element => wrapText(element, "words"));
+  } else {
+    document.querySelectorAll(".contact-info h3").forEach(element => wrapText(element, "words"));
+  }
+
+  const revealSelector = isMenuPage
+    ? '.mblock, .cat-title, .item, .drink-category, .compact-item, .mtext h2, .drink-category-title'
+    : '.page-head h1, .contact-info h3, .contact-info > p, .hours dt, .hours dd, .map-card';
+  const revealTargets = [...document.querySelectorAll(revealSelector)];
+  revealTargets.forEach(target => target.classList.add("reveal"));
+
+  const fxTargets = [...document.querySelectorAll(".fx")];
+  const observeTargets = [...new Set([...revealTargets, ...fxTargets])];
+  if (!("IntersectionObserver" in window)) {
+    observeTargets.forEach(target => target.classList.add("in"));
+  } else {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
+    observeTargets.forEach(target => revealObserver.observe(target));
+  }
+
+  if (isContactsPage) {
+    document.querySelectorAll(".page-head h1").forEach(element => wrapText(element, "words"));
+    return;
+  }
+
+  const heroSubtitle = document.querySelector(".hero-sub");
+  wrapText(heroSubtitle, "letters");
+  if (heroSubtitle && "IntersectionObserver" in window) {
+    const heroObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        heroSubtitle.classList.add("in");
+        heroObserver.disconnect();
+      }
+    }, { threshold: 0.1 });
+    heroObserver.observe(heroSubtitle);
+  } else {
+    heroSubtitle?.classList.add("in");
+  }
+
+  const heroContent = document.querySelector(".hero-copy");
+  let parallaxFrame = false;
+  window.addEventListener("scroll", () => {
+    if (!heroContent || parallaxFrame) return;
+    parallaxFrame = true;
+    window.requestAnimationFrame(() => {
+      const progress = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
+      heroContent.style.transform = `translateY(${-progress * 52}px)`;
+      heroContent.style.opacity = String(1 - progress * 0.38);
+      parallaxFrame = false;
+    });
+  }, { passive: true });
+})();
